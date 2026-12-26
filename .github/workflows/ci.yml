@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: kalexis1994/rackforge
-          ref: ab7bcba8bc1f7b03ce32e69399c232a8d8b91bf4
+          ref: 8a001c92c23fe90160080102e0f29cfa50304f63
           path: .rackforge
           persist-credentials: false
       - name: Set up Rust and the WebAssembly target
