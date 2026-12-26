@@ -210,7 +210,12 @@ impl<'a> Engine<'a> {
 
     pub fn save_state(&self, destination: &mut [u8]) -> Option<usize> {
         let target = destination.get_mut(..STATE_BYTES)?;
-        for (slot, value) in target.chunks_exact_mut(4).zip(self.settings.as_array()) {
+        for (slot, value) in target
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .zip(self.settings.as_array())
+        {
             slot.copy_from_slice(&value.to_le_bytes());
         }
         Some(STATE_BYTES)
@@ -231,11 +236,8 @@ impl<'a> Engine<'a> {
             return false;
         }
         let mut values = [0.0_f32; PARAMETER_COUNT];
-        for (value, bytes) in values.iter_mut().zip(state.chunks_exact(4)) {
-            let Ok(word) = <[u8; 4]>::try_from(bytes) else {
-                return false;
-            };
-            *value = f32::from_le_bytes(word);
+        for (value, word) in values.iter_mut().zip(state.as_chunks::<4>().0) {
+            *value = f32::from_le_bytes(*word);
         }
         let Some(settings) = Settings::from_slice(&values[..count]) else {
             return false;
