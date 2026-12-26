@@ -14,6 +14,9 @@ capabilities = [
     "sample_accurate_automation",
 ]
 config_mode = false
+# Played on its own, from the audio input: PLAY offers the board beside the
+# instruments, so a guitarist plays through it without building a Rack.
+play_source = true
 
 [audio]
 input_buses = [{ id = "main", name = "Guitar In", channels = 1, layout = "mono" }]
@@ -43,3 +46,11 @@ path = "component.wasm"
 runtime_descriptor = "metadata/runtime.json"
 parameter_schema = "metadata/parameters.json"
 preset_catalog = "metadata/presets.json"
+
+# What goes after the board, offered in PLAY's effects drawer: an EQ to fit
+# the room, and a limiter to keep the PA safe.
+[[suggested_chain]]
+plugin = "org.rackforge.rf-eq"
+
+[[suggested_chain]]
+plugin = "org.rackforge.rf-limiter"
